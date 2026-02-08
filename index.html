@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story | Valentine's Day</title>
+
+    <style>
+        :root {
+            --primary-red: #d63447;
+            --bg-cream: #fff5f5;
+            --text-gray: #4a4a4a;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            font-family: 'Georgia', serif;
+            color: var(--text-gray);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .music-container {
+            margin-bottom: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(calc(var(--r) * 1deg));
+            transition: transform 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 5;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+        .caption {
+            margin-top: 15px;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.4rem;
+            color: #333;
+        }
+
+        footer {
+            margin-top: 60px;
+            font-style: italic;
+        }
+
+        /* Falling Hearts */
+        .heart {
+            position: fixed;
+            top: -10%;
+            color: var(--primary-red);
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: -1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* 🔥 FULLSCREEN IMAGE VIEWER */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 35px;
+            color: white;
+            cursor: pointer;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Happy Valentine's Day, My Love ❤️</h1>
+    <p>Every moment with you is a treasure.</p>
+</header>
+
+<div class="music-container">
+    <p style="font-size: 0.8rem; margin: 0 0 5px 0; text-align: center;">THIS SONG MAKES ME ALWAYS REMEMBER  YOU  🎵</p>
+    <audio controls loop>
+        <source src="Saahel - Baarish Mein Phir (Official Music Video) (online-video-cutter.com).mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<main class="gallery">
+    <div class="polaroid" style="--r:-3">
+        <img src="WhatsApp Image 2026-02-07 at 19.37.15.jpeg" onclick="openLightbox(this.src)">
+        <div class="caption">out one of the recent memory ...</div>
+    </div>
+
+    <div class="polaroid" style="--r:2">
+        <img src="WhatsApp Image 2026-02-07 at 19.37.16.jpeg" onclick="openLightbox(this.src)">
+        <div class="caption">My favorite memory</div>
+    </div>
+
+    <div class="polaroid" style="--r:-2">
+        <img src="WhatsApp Image 2026-02-07 at 19.37.16 (1).jpeg" onclick="openLightbox(this.src)">
+        <div class="caption">You make me smile</div>
+    </div>
+
+    <div class="polaroid" style="--r:4">
+        <img src="WhatsApp Image 2026-02-07 at 19.37.17.jpeg" onclick="openLightbox(this.src)">
+        <div class="caption">Forever to go!</div>
+    </div>
+</main>
+
+<footer>
+    <p>Forever & Always Yours</p>
+</footer>
+
+<!-- ❤️ FULLSCREEN VIEW -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="close">&times;</span>
+    <img id="lightbox-img">
+</div>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 400);
+
+    function openLightbox(src) {
+        document.getElementById("lightbox").style.display = "flex";
+        document.getElementById("lightbox-img").src = src;
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
+
